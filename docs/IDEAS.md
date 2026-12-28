@@ -13,7 +13,7 @@ Next step: Autumn draws a level some day. Then design our own version with origi
 
 ## Their own homelab apps (2026-12-28)
 Each gets its own repo and a Meridian tile, and opens in desktop's browser. Desktop builds no special
-view for them. No repos made yet.
+view for them. Repos made and set up on 2026-12-28 (`drop`, `whisk`, `tracker`, `garden`), no features yet.
 
 - **Drop:** upload a file, it stays on the server, it can expire after some days, and it can be shared
   by link through R2 (Pixelsort's share Worker is the pattern).
@@ -29,7 +29,7 @@ Read later is already Harbor. Pixel art overlaps with Cinnabar.
 - Ambient sounds.
 - Activity monitor and command bar.
 - Paintings as desktop backgrounds.
-- A garden or a little pet in a terrarium that you look after. Long wanted. Game or own app: open.
+- A garden and a little pet in a terrarium. Long wanted. It is its own app (`garden`), and the desktop shows it too.
 
 A time capsule would be an Inky Letters feature: a letter with a date on it.
 
