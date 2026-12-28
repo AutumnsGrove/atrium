@@ -3,7 +3,7 @@
 </script>
 
 <main>
-  <h1>desktop</h1>
+  <h1>atrium</h1>
   <p>Nothing to open yet.</p>
   <p><small>Build {version}</small></p>
 </main>

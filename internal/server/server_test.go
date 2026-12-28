@@ -7,7 +7,7 @@ import (
 	"testing"
 	"testing/fstest"
 
-	"github.com/AutumnsGrove/desktop/internal/server"
+	"github.com/AutumnsGrove/atrium/internal/server"
 )
 
 func newHandler() http.Handler {
@@ -118,7 +118,7 @@ func TestUnknownPaths(t *testing.T) {
 	}
 }
 
-func TestNobodyMayFrameTheDesktop(t *testing.T) {
+func TestNobodyMayFrameAtrium(t *testing.T) {
 	w := do(t, http.MethodGet, "/", "127.0.0.1", nil)
 	if got := w.Header().Get("Content-Security-Policy"); got != "frame-ancestors 'none'" {
 		t.Fatalf("CSP %q", got)

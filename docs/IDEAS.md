@@ -12,7 +12,7 @@ Remembered so far:
 Next step: Autumn draws a level some day. Then design our own version with original puzzles and art.
 
 ## Their own homelab apps (2026-12-28)
-Each gets its own repo and a Meridian tile, and opens in desktop's browser. Desktop builds no special
+Each gets its own repo and a Meridian tile, and opens in Atrium's browser. Atrium builds no special
 view for them. Repos made and set up on 2026-12-28 (`drop`, `whisk`, `tracker`, `garden`), no features yet.
 
 - **Drop:** upload a file, it stays on the server, it can expire after some days, and it can be shared
@@ -29,13 +29,13 @@ Read later is already Harbor. Pixel art overlaps with Cinnabar.
 - Ambient sounds.
 - Activity monitor and command bar.
 - Paintings as desktop backgrounds.
-- A garden and a little pet in a terrarium. Long wanted. It is its own app (`garden`), and the desktop shows it too.
+- A garden and a little pet in a terrarium. Long wanted. It is its own app (`oasis`), and Atrium shows it too.
 
 A time capsule would be an Inky Letters feature: a letter with a date on it.
 
 ## Other things the desktop could do
 - Calculator, timers, calendar, sticky notes, weather.
-- Photo viewer, music and video player for files in desktop's folder.
+- Photo viewer, music and video player for files in Atrium's folder.
 - A status board of which homelab apps are up, from their `/healthz`.
 - Notifications, a clipboard shared between phone and computer, a recycle bin, themes.
 - A screensaver, sound effects, a desktop pet.

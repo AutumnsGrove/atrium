@@ -1,6 +1,6 @@
 # Plan
 
-`desktop` (working name) is a toy desktop that runs in the browser: tiles, a browser that runs the
+`Atrium` is a toy desktop that runs in the browser: tiles, a browser that runs the
 homelab apps, small apps made for it, games, and later apps made on request.
 
 It is a toy. Choose the fun, simple thing.
@@ -36,10 +36,10 @@ Games depend only on the shell and on saving, so they can move earlier if wanted
 
 ## Intake
 
-- Name: desktop (working name)
+- Name: Atrium
 - One sentence: a toy desktop that runs in the browser: tiles, a browser that runs the homelab apps,
   small apps made for it and games.
-- Homelab doc: `homelab/docs/desktop.md`
+- Homelab doc: `homelab/docs/atrium.md`
 - Port: 8903 (reserved 2026-12-28, verified free on the potato; Meridian
   [#71](https://github.com/AutumnsGrove/Meridian/issues/71))
 - Backend: Go. Frontend: SvelteKit
@@ -63,7 +63,6 @@ Games depend only on the shell and on saving, so they can move earlier if wanted
 
 ## Open questions
 
-- A final name.
 - Phone targets: Sudoku squares and word keys are under 44px, because nine or ten must fit across.
 - How long a screen takes to build with the chosen model (not measured).
 - What a light mode looks like (Settings offers it; no screens are drawn).

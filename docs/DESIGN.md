@@ -4,7 +4,7 @@ The feel is Windows 8 at its best: big flat tiles, large light type, one colour 
 The screens in [`../mockups/`](../mockups/) are the spec.
 
 ## Desktop
-- A Start screen of tiles in named groups (homelab, made for desktop), scrolling sideways.
+- A Start screen of tiles in named groups (homelab, made for Atrium), scrolling sideways.
 - Live tiles show something real from the app.
 - Apps run full screen and snap side by side with a draggable divider. No floating windows.
 - A bar on the right holds Search, Share, Start, Devices and Settings.

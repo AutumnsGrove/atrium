@@ -4,7 +4,7 @@ Test first, three routes (happy, bad, sad). No sleeping, no network beyond `http
 
 | Layer | Where |
 |---|---|
-| Server | `internal/server`, `cmd/desktop` |
+| Server | `internal/server`, `cmd/atrium` |
 | Architecture rules | `internal/invariants` |
 | Frontend logic | Vitest |
 | Browser | Playwright with axe: arrives with the shell slice |

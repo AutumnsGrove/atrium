@@ -37,8 +37,8 @@ func violations(tree fs.FS) ([]string, error) {
 		}
 		for _, m := range importRe.FindAllStringSubmatch(string(src), -1) {
 			spec := m[1]
-			shell := spec == "@desktop/web" || strings.Contains(spec, "/web/") || strings.HasPrefix(spec, "$app/")
-			appToCore := isApp && spec == "@desktop/core"
+			shell := spec == "@atrium/web" || strings.Contains(spec, "/web/") || strings.HasPrefix(spec, "$app/")
+			appToCore := isApp && spec == "@atrium/core"
 			svelteInCore := strings.HasPrefix(p, "packages/core/") && (spec == "svelte" || strings.HasPrefix(spec, "svelte/") || strings.HasSuffix(spec, ".svelte"))
 			if shell || appToCore || svelteInCore {
 				out = append(out, p+" imports "+spec)
@@ -51,9 +51,9 @@ func violations(tree fs.FS) ([]string, error) {
 
 func TestCheckerCatchesBreaches(t *testing.T) {
 	got, err := violations(fstest.MapFS{
-		"apps/files/a.ts":      {Data: []byte("import { x } from '@desktop/sdk';")},
+		"apps/files/a.ts":      {Data: []byte("import { x } from '@atrium/sdk';")},
 		"apps/files/b.svelte":  {Data: []byte("import y from '../../web/src/lib/y';")},
-		"apps/files/c.ts":      {Data: []byte("import z from '@desktop/core';")},
+		"apps/files/c.ts":      {Data: []byte("import z from '@atrium/core';")},
 		"packages/core/d.ts":   {Data: []byte("import { tick } from 'svelte';")},
 		"packages/sdk/e.ts":    {Data: []byte("await import('$app/state');")},
 		"packages/ui/f.svelte": {Data: []byte("import { tick } from 'svelte';")},

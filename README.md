@@ -1,13 +1,13 @@
-# desktop
+# Atrium
 
-A toy operating system in the browser. Working name. So far this is the skeleton: a Go binary that
+A toy operating system in the browser. So far this is the skeleton: a Go binary that
 serves an embedded SvelteKit page and `/healthz`.
 
 ## Run it
     make build
-    ./bin/desktop            # http://127.0.0.1:8903
+    ./bin/atrium            # http://127.0.0.1:8903
 
-`DESKTOP_ADDR` changes the address. `DESKTOP_ALLOWED_HOSTS` adds names besides loopback,
+`ATRIUM_ADDR` changes the address. `ATRIUM_ALLOWED_HOSTS` adds names besides loopback,
 comma separated.
 
 ## Layout

@@ -15,7 +15,7 @@ func TestSettings(t *testing.T) {
 	if s.addr != "127.0.0.1:8903" || len(s.allowedHosts) != 0 {
 		t.Fatalf("defaults %+v", s)
 	}
-	s = settingsFrom(env(map[string]string{"DESKTOP_ADDR": ":8080", "DESKTOP_ALLOWED_HOSTS": " Box.ts.net , ,other "}))
+	s = settingsFrom(env(map[string]string{"ATRIUM_ADDR": ":8080", "ATRIUM_ALLOWED_HOSTS": " Box.ts.net , ,other "}))
 	if s.addr != ":8080" || len(s.allowedHosts) != 2 || s.allowedHosts[0] != "box.ts.net" || s.allowedHosts[1] != "other" {
 		t.Fatalf("got %+v", s)
 	}

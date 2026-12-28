@@ -1,4 +1,4 @@
-// Command desktop serves the desktop. "desktop serve" runs it; "desktop healthcheck" asks a running
+// Command atrium serves Atrium. "atrium serve" runs it; "atrium healthcheck" asks a running
 // one whether it is up, because a distroless image has no curl.
 package main
 
@@ -15,9 +15,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/AutumnsGrove/desktop/internal/server"
-	"github.com/AutumnsGrove/desktop/internal/version"
-	"github.com/AutumnsGrove/desktop/internal/webui"
+	"github.com/AutumnsGrove/atrium/internal/server"
+	"github.com/AutumnsGrove/atrium/internal/version"
+	"github.com/AutumnsGrove/atrium/internal/webui"
 )
 
 type settings struct {
@@ -26,11 +26,11 @@ type settings struct {
 }
 
 func settingsFrom(getenv func(string) string) settings {
-	s := settings{addr: getenv("DESKTOP_ADDR")}
+	s := settings{addr: getenv("ATRIUM_ADDR")}
 	if s.addr == "" {
 		s.addr = "127.0.0.1:8903"
 	}
-	for h := range strings.SplitSeq(getenv("DESKTOP_ALLOWED_HOSTS"), ",") {
+	for h := range strings.SplitSeq(getenv("ATRIUM_ALLOWED_HOSTS"), ",") {
 		if h = strings.ToLower(strings.TrimSpace(h)); h != "" {
 			s.allowedHosts = append(s.allowedHosts, h)
 		}
@@ -43,7 +43,7 @@ func main() {
 	err := run(ctx, os.Args[1:], settingsFrom(os.Getenv))
 	stop()
 	if err != nil {
-		slog.Error("desktop", "err", err)
+		slog.Error("atrium", "err", err)
 		os.Exit(1)
 	}
 }
