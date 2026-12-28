@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D. Editor and terminal</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap">
+<style>body{margin:0} a{color:inherit} a:hover{color:inherit} button{font:inherit;color:inherit;cursor:pointer;padding:0;border:0;background:none}</style>
+</helmet>
+<div style="position:relative;width:1280px;height:800px;overflow:hidden;background:#0f0d1f;color:#ffffff;font-family:'Segoe UI','Open Sans',system-ui,sans-serif;font-size:14px;line-height:1.45">
+<div style="position:absolute;left:0px;top:0px;width:636px;height:800px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;background:#17171c"><div style="flex:none;font-size:36px;font-weight:300;color:#8fdc6a;padding:22px 28px 14px">ideas.md</div><div style="flex:1;padding:0 28px;font-size:17px;line-height:1.7"><div style="font-size:26px;font-weight:600;line-height:1.3">Ideas for the weekend</div><div style="margin-top:14px">Things to do before <span style="color:#f0b33c;text-decoration:underline">Monday</span>. <span style="color:#f0b33c">#home</span></div><div style="margin-top:14px">1. Repot the basil</div><div>2. Try a new wallpaper</div><div>3. Finish <span style="color:#8a8a96">**</span><b>the book</b><span style="color:#8a8a96">**</span><span style="border-left:2px solid #f0b33c;margin-left:1px">&#8203;</span></div></div><div style="flex:none;display:flex;gap:12px;padding:14px 20px;background:#26262e"><button style="height:44px;padding:0 24px;background:#2b7a0b;font-size:15px">Save</button><button style="height:44px;padding:0 24px;border:2px solid #fff;font-size:15px">Open</button></div></div><div style="position:absolute;left:636px;top:0px;width:8px;height:800px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;background:#000"></div><div style="position:absolute;left:644px;top:0px;width:636px;height:800px;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;background:#0b0b10"><div style="flex:none;font-size:36px;font-weight:300;color:#b9bdf0;padding:22px 28px 14px">Terminal</div><div style="flex:1;padding:0 28px;font-family:ui-monospace,monospace;font-size:14px;white-space:pre-wrap">you@desktop ~ $ help
+ls  cat  open  fortune  clear
+you@desktop ~ $ cat ideas.md
+Ideas for the weekend
+you@desktop ~ $ open files
+Opening Files.
+you@desktop ~ $ _</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

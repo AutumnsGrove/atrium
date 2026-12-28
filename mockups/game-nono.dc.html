@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nonogram</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap">
+<style>body{margin:0} a{color:inherit} a:hover{color:inherit} button{font:inherit;color:inherit;cursor:pointer;padding:0;border:0;background:none}</style>
+</helmet>
+<div style="position:relative;width:1280px;height:800px;overflow:hidden;background:#17171c;color:#ffffff;font-family:'Segoe UI','Open Sans',system-ui,sans-serif;font-size:14px;line-height:1.45">
+<div style="height:100%;display:flex;flex-direction:column;background:#17171c;color:#fff"><div style="display:flex;align-items:center;gap:14px;padding:32px 48px 18px;flex:none"><a href="games-hub.dc.html" aria-label="Back to Games" style="width:44px;height:44px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><div style="font-size:40px;font-weight:300;color:#e879b9">Nonogram</div><span style="flex:1"></span><div aria-live="polite" style="font-size:14px;color:#c9c9d2;text-align:right">{{ status }}</div></div><div style="flex:1;min-height:0;display:flex;justify-content:center;gap:56px;padding:0 48px"><div style="display:grid;grid-template-columns:90px repeat(8,62px);grid-template-rows:96px repeat(8,62px);flex:none;align-self:flex-start"><sc-for list="{{ cells }}" as="c" hint-placeholder-count="81"><sc-if value="{{ c.isCell }}" hint-placeholder-val="{{ true }}"><button aria-label="{{ c.label }}" onClick="{{ c.tap }}" style="{{ c.st }}">{{ c.v }}</button></sc-if><sc-if value="{{ c.isClue }}" hint-placeholder-val="{{ false }}"><div style="{{ c.st }}">{{ c.v }}</div></sc-if></sc-for></div><div style="display:flex;flex-direction:column;gap:12px;width:260px;flex:none"><div style="display:flex;gap:8px"><button onClick="{{ fillMode }}" style="{{ fillSt }}">Fill</button><button onClick="{{ crossMode }}" style="{{ crossSt }}">Cross out</button></div><button onClick="{{ reset }}" style="height:48px;flex:none;padding:0 20px;border:2px solid #fff;">Start again</button><div style="font-size:14px;color:#c9c9d2;text-align:center">Each number is a run of filled squares in that row or column.</div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.rows=[[1], [2], [3], [4], [1], [8], [6], [4]];this.cols=[[1], [2], [3], [8], [3, 3], [2, 3], [1, 2], [1]];this.state={g:Array(64).fill(0),mode:1};}
+runs(a){const o=[];let n=0;a.concat(0).forEach(v=>{if(v===1)n++;else if(n){o.push(n);n=0;}});return o.length?o:[0];}
+renderVals(){const s=this.state,cells=[],I=[0,1,2,3,4,5,6,7];
+const rowOk=I.map(r=>this.runs(I.map(c=>s.g[r*8+c])).join()===this.rows[r].join()),colOk=I.map(c=>this.runs(I.map(r=>s.g[r*8+c])).join()===this.cols[c].join());
+const clue=(v,ok,row)=>({isClue:true,v:v,st:'display:flex;white-space:pre;text-align:center;font-size:20px;line-height:1.25;'+(row?'align-items:center;justify-content:flex-end;padding-right:8px;':'align-items:flex-end;justify-content:center;padding-bottom:6px;')+'color:'+(ok?'#77777f':'#fff')});
+cells.push({isClue:true,v:'',st:''});I.forEach(c=>cells.push(clue(this.cols[c].join('\n'),colOk[c],false)));
+I.forEach(r=>{cells.push(clue(this.rows[r].join('  '),rowOk[r],true));I.forEach(c=>{const i=r*8+c,x=s.g[i];
+cells.push({isCell:true,v:x===2?'×':'',label:'Row '+(r+1)+' column '+(c+1)+(x===1?', filled':x===2?', crossed out':', empty'),
+tap:()=>{const g=this.state.g.slice();g[i]=g[i]===this.state.mode?0:this.state.mode;this.setState({g:g});},
+st:'font-size:24px;text-align:center;color:#c9c9d2;border:0;border-right:'+(c%4===3&&c<7?'2px solid #fff':'1px solid #55555f')+';border-bottom:'+(r%4===3&&r<7?'2px solid #fff':'1px solid #55555f')+';background:'+(x===1?'#e879b9':'#22222a')});});});
+const done=rowOk.every(Boolean)&&colOk.every(Boolean),on=(m)=>'height:48px;padding:0 20px;'+(s.mode===m?'background:#a8135f':'background:#26262e');
+return {cells:cells,status:done?'Solved. It is a sailing boat.':'Find the hidden picture',fillSt:on(1),crossSt:on(2),
+fillMode:()=>this.setState({mode:1}),crossMode:()=>this.setState({mode:2}),reset:()=>this.setState({g:Array(64).fill(0)})};}
+}
+</script>
+</body>
+</html>

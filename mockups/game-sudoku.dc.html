@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sudoku</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap">
+<style>body{margin:0} a{color:inherit} a:hover{color:inherit} button{font:inherit;color:inherit;cursor:pointer;padding:0;border:0;background:none}</style>
+</helmet>
+<div style="position:relative;width:1280px;height:800px;overflow:hidden;background:#17171c;color:#ffffff;font-family:'Segoe UI','Open Sans',system-ui,sans-serif;font-size:14px;line-height:1.45">
+<div style="height:100%;display:flex;flex-direction:column;background:#17171c;color:#fff"><div style="display:flex;align-items:center;gap:14px;padding:32px 48px 18px;flex:none"><a href="games-hub.dc.html" aria-label="Back to Games" style="width:44px;height:44px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><div style="font-size:40px;font-weight:300;color:#7db4ff">Sudoku</div><span style="flex:1"></span><div aria-live="polite" style="font-size:14px;color:#c9c9d2;text-align:right">{{ status }}</div></div><div style="flex:1;min-height:0;display:flex;justify-content:center;gap:56px;padding:0 48px"><div style="display:grid;grid-template-columns:repeat(9,68px);grid-auto-rows:68px;flex:none;border:2px solid #fff;align-self:flex-start"><sc-for list="{{ cells }}" as="c" hint-placeholder-count="81"><button aria-label="{{ c.label }}" onClick="{{ c.pick }}" style="{{ c.st }}">{{ c.v }}</button></sc-for></div><div style="display:flex;flex-direction:column;gap:12px;width:260px;flex:none"><div style="display:grid;grid-template-columns:repeat(3,80px);gap:8px"><sc-for list="{{ pad }}" as="n" hint-placeholder-count="9"><button onClick="{{ n.put }}" style="height:64px;background:#1257c4;font-size:22px">{{ n.d }}</button></sc-for></div><div style="display:flex;gap:8px"><button onClick="{{ erase }}" style="height:48px;flex:none;padding:0 20px;border:2px solid #fff;">Erase</button><button onClick="{{ reset }}" style="height:48px;flex:none;padding:0 20px;border:2px solid #fff;">Start again</button></div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.given=[6, 3, 0, 0, 0, 5, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 3, 4, 0, 0, 2, 6, 3, 0, 9, 1, 0, 0, 0, 9, 0, 5, 8, 7, 0, 0, 0, 0, 8, 7, 0, 6, 3, 0, 0, 7, 0, 6, 3, 4, 0, 0, 5, 0, 0, 0, 1, 5, 8, 0, 2, 6, 0, 0, 0, 0, 2, 6, 0, 0, 0, 1, 0, 6, 0, 0, 0, 1, 5, 0, 7];this.sol=[6, 3, 4, 9, 1, 5, 8, 7, 2, 9, 1, 5, 8, 7, 2, 6, 3, 4, 8, 7, 2, 6, 3, 4, 9, 1, 5, 3, 4, 9, 1, 5, 8, 7, 2, 6, 1, 5, 8, 7, 2, 6, 3, 4, 9, 7, 2, 6, 3, 4, 9, 1, 5, 8, 4, 9, 1, 5, 8, 7, 2, 6, 3, 5, 8, 7, 2, 6, 3, 4, 9, 1, 2, 6, 3, 4, 9, 1, 5, 8, 7];this.state={v:this.given.slice(),sel:this.given.indexOf(0)};}
+put(d){const s=this.state;if(this.given[s.sel])return;const v=s.v.slice();v[s.sel]=d;this.setState({v:v});}
+renderVals(){const s=this.state,r0=Math.floor(s.sel/9),c0=s.sel%9,left=s.v.filter((x,i)=>x!==this.sol[i]).length;
+return {status:left===0?'Solved. Nicely done.':left+' squares to go',
+erase:()=>this.put(0),reset:()=>this.setState({v:this.given.slice()}),
+pad:[1,2,3,4,5,6,7,8,9].map(d=>({d:d,put:()=>this.put(d)})),
+cells:s.v.map((x,i)=>{const r=Math.floor(i/9),c=i%9,near=r===r0||c===c0||(Math.floor(r/3)===Math.floor(r0/3)&&Math.floor(c/3)===Math.floor(c0/3)),bad=x&&x!==this.sol[i];
+const bg=i===s.sel?'#1257c4':bad?'#8f1d1d':near?'#2e2e3a':'#1d1d24';
+return {v:x||'',label:'Row '+(r+1)+' column '+(c+1)+(x?', '+x:', empty')+(bad?', wrong':''),pick:()=>this.setState({sel:i}),
+st:'background:'+bg+';font-size:30px;text-align:center;border:0;border-right:'+(c%3===2&&c<8?'2px solid #fff':'1px solid #555563')+';border-bottom:'+(r%3===2&&r<8?'2px solid #fff':'1px solid #555563')+';color:'+(this.given[i]?'#fff':'#9fd0ff')+';font-weight:'+(this.given[i]?600:300)+(bad?';text-decoration:underline':'')};})};}
+}
+</script>
+</body>
+</html>

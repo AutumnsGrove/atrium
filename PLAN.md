@@ -1,49 +1,69 @@
 # Plan
 
+`desktop` (working name) is a toy desktop that runs in the browser: tiles, a browser that runs the
+homelab apps, small apps made for it, games, and later apps made on request.
+
+It is a toy. Choose the fun, simple thing.
+
+| Document | What is in it |
+|---|---|
+| [docs/DESIGN.md](docs/DESIGN.md) | The look, the screens, desktop and phone behaviour |
+| [docs/APPS.md](docs/APPS.md) | The browser, the bespoke apps, the SDK, Inky Letters |
+| [docs/IMAGINE.md](docs/IMAGINE.md) | Apps built as you click around |
+| [docs/GAMES.md](docs/GAMES.md) | The games and the shared game kit |
+| [docs/IDEAS.md](docs/IDEAS.md) | Not planned yet, including the hexagon game |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | What was settled, and when |
+| [mockups/](mockups/) | The screens. This is the UI spec |
+
+## Order of work
+
+| # | Slice | State |
+|---|---|---|
+| 0 | Skeleton and rules | done |
+| 1 | Mockups | done, open to changes |
+| 2 | Shell: Start screen, snapped apps, phone bar | next |
+| 3 | Browser, with two or three real apps (the first version) | |
+| 4 | A way in: Dockerfile, compose, install | before first deploy |
+| 5 | Update handshake and image publishing | before first deploy |
+| 6 | Data layer, with Files | |
+| 7 | Meridian tile and homelab doc, backups | before real files live here |
+| 8 | Editor, Inky Letters, terminal, paint, settings, search | |
+| 9 | SDK for framed apps: live tiles, in-app back | |
+| 10 | Games | |
+| 11 | Imagine | last: needs the shell, files and SDK |
+
+Games depend only on the shell and on saving, so they can move earlier if wanted.
+
 ## Intake
+
 - Name: desktop (working name)
-- One sentence: a toy desktop in the browser where Autumn runs her homelab apps and small apps made for it.
-- Homelab doc: homelab/docs/desktop.md (not written yet)
-- Port: 8903 (next free on 2026-12-27; not yet reserved in the homelab README)
-- Backend: Go
-- Frontend: SvelteKit
-- Data: files and settings saved from the apps, in ./data. No database yet; decide with the files slice.
-- Backup: open. Needed before real files live here (R2 bucket of its own, sheet 8.5).
-- Exposure: loopback + tailscale serve
-- Identity lock: Host + Origin only. Open: require Tailscale-User-Login once files are stored.
-- Outbound calls: one, later: checking whether a site the user typed allows framing. It must refuse
-  private, loopback and tailnet addresses, including after redirects.
-- Secrets: none
-- Models/providers: none
+- Homelab doc: `homelab/docs/desktop.md`, on the branch `docs/reserve-desktop-port`, not merged
+- Port: 8903 (reserved on that same branch)
+- Backend: Go. Frontend: SvelteKit
+- Data: files, settings and game saves in `./data`. Database or not: decide with slice 6
+- Backup: open. Needed before real files live here (an R2 bucket of its own, sheet 8.5)
+- Exposure: loopback + `tailscale serve`
+- Identity lock: Host + Origin. Require `Tailscale-User-Login` for files and for Imagine
+- Outbound calls: the framing check (slice 3) and OpenRouter (slice 11). The framing check refuses
+  private, loopback and tailnet addresses, including after redirects
+- Secrets: none until Imagine, then one OpenRouter key
 - Irreversible actions in the UI: deleting or overwriting a file confirms first
-- Limits: request timeouts 30 s (set). File size, page size and mem_limit: open.
-- Mockups: none yet
+- Limits: request timeouts 30 s (set). File size, page size, `mem_limit`, spending caps: open
 - Meridian: everyday, build stamp, restart/stop/start/update
-- Installable app: yes. Worker is in; manifest and icons are not (they need the final name).
-- Post-boot check: check_docker_health + check_http http://localhost:8903/healthz
+- Installable app: yes. The worker is in; manifest and icons wait for the final name
+- Post-boot check: `check_docker_health` + `check_http http://localhost:8903/healthz`
 - Cloudflare Worker: no
 - Licence: MIT
 
-## What it is
-- Desktop and phone layouts, both first class. Its own look, picked from mockups.
-- A browser-in-browser that may try any website, with a fallback card for those that refuse framing.
-- Bespoke apps: files, editor, pretend terminal, toys. External apps stay in their own repos.
-- An SDK: one interface, called directly by bespoke apps and over messages by framed ones.
+## Open questions
 
-## Framing (from reading the code on 2026-12-27, not from running the apps)
-Meridian, Warbler, Sepia, Glimmer, Harbor, Ink and Pixelsort refuse framing; Ivy allows only itself.
-No block found in Polaris or Cinnabar. Each app will allow this desktop's origin. HTTP-only apps
-need HTTPS first. Vaultwarden opens in a real tab.
+- A final name.
+- Phone targets: Sudoku squares and word keys are under 44px, because nine or ten must fit across.
+- How long a screen takes to build with the chosen model (not measured).
+- What a light mode looks like (Settings offers it; no screens are drawn).
+- Not drawn yet: first run, empty and error states, notifications.
 
-## Status
-| Slice | State |
-|---|---|
-| 0 Skeleton and rules | done |
-| Mockups | next |
-| Shell (windows, phone) | |
-| Browser, with two or three real apps (first version) | |
-| 1 A way in: Dockerfile, compose, install | before first deploy |
-| 2 Update handshake and image publishing | before first deploy |
-| 3 Data layer, with the files app | |
-| 4 Meridian and homelab, 5 Backups | |
-| Editor, terminal, toys | |
+## Waiting on Autumn
+
+- Add the `PI_REVIEW_API_KEY` repo secret, so the reviewer check can run.
+- Merge the homelab port reservation.

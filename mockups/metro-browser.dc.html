@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D. Browser with tabs</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap">
+<style>body{margin:0} a{color:inherit} a:hover{color:inherit} button{font:inherit;color:inherit;cursor:pointer;padding:0;border:0;background:none}</style>
+</helmet>
+<div style="position:relative;width:1280px;height:800px;overflow:hidden;background:#0f0d1f;color:#ffffff;font-family:'Segoe UI','Open Sans',system-ui,sans-serif;font-size:14px;line-height:1.45">
+<div style="height:100%;display:flex;flex-direction:column;background:#17171c"><div style="flex:none;display:flex;gap:4px;padding:12px 12px 0;background:#26262e"><button style="height:44px;padding:0 18px;border-top:4px solid #35c7c2;background:#17171c">Polaris</button><button style="height:44px;padding:0 18px;border-top:4px solid #ff8a4c;background:#1f1f27">Sepia</button><button style="height:44px;padding:0 18px;border-top:4px solid #6f7397;background:#1f1f27">example.com</button><button aria-label="New tab" style="width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:transparent;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></div><div style="flex:none;display:flex;align-items:center;gap:6px;padding:8px 12px;background:#26262e"><button aria-label="Back" style="width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:transparent;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button aria-label="Forward" style="width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:transparent;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button><button aria-label="Reload" style="width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:transparent;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 5v6h-6"/></svg></button><div style="flex:1;min-width:0;height:44px;display:flex;align-items:center;padding:0 14px;background:#17171c;color:#c9c9d2;overflow:hidden;white-space:nowrap">polaris.example.ts.net</div><button aria-label="Close browser" style="width:44px;height:44px;flex:none;display:flex;align-items:center;justify-content:center;background:transparent;"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div style="flex:1;overflow:hidden;display:flex;flex-direction:column"><div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px"><div style="font-size:44px;font-weight:300;color:#35c7c2">Polaris</div><div style="width:100%;max-width:640px;height:56px;box-sizing:border-box;border:2px solid #35c7c2;display:flex;align-items:center;padding:0 16px;color:#c9c9d2">Ask anything</div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic { renderVals() { return {}; } }
+</script>
+</body>
+</html>

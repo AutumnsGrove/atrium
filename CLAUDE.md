@@ -5,7 +5,7 @@ bespoke apps. The house standard is `homelab/docs/project-start.md`; this file a
 here and wins over `AGENTS.md` if they disagree.
 
 ## Start here, in this order
-`PLAN.md`, then `docs/STANDARDS.md`, `docs/TESTING.md`, `docs/CI.md`.
+`PLAN.md`, `mockups/` and the docs it lists, then `docs/STANDARDS.md`, `docs/TESTING.md`, `docs/CI.md`.
 
 ## Hard constraints
 - No homelab-specific knowledge in code. App names, URLs and ports come from config.

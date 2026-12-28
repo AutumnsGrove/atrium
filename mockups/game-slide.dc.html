@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Slide</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap">
+<style>body{margin:0} a{color:inherit} a:hover{color:inherit} button{font:inherit;color:inherit;cursor:pointer;padding:0;border:0;background:none}</style>
+</helmet>
+<div style="position:relative;width:1280px;height:800px;overflow:hidden;background:#17171c;color:#ffffff;font-family:'Segoe UI','Open Sans',system-ui,sans-serif;font-size:14px;line-height:1.45">
+<div style="height:100%;display:flex;flex-direction:column;background:#17171c;color:#fff"><div style="display:flex;align-items:center;gap:14px;padding:32px 48px 18px;flex:none"><a href="games-hub.dc.html" aria-label="Back to Games" style="width:44px;height:44px;box-sizing:border-box;border:2px solid #fff;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></a><div style="font-size:40px;font-weight:300;color:#ffb08a">Slide</div><span style="flex:1"></span><div aria-live="polite" style="font-size:14px;color:#c9c9d2;text-align:right">{{ status }}</div></div><div style="flex:1;min-height:0;display:flex;justify-content:center;gap:56px;padding:0 48px"><div onPointerDown="{{ down }}" onPointerUp="{{ up }}" style="display:grid;grid-template-columns:repeat(4,140px);grid-auto-rows:140px;gap:8px;padding:8px;background:#0b0b10;flex:none;align-self:flex-start;touch-action:none"><sc-for list="{{ cells }}" as="c" hint-placeholder-count="16"><div style="{{ c.st }}">{{ c.v }}</div></sc-for></div><div style="display:flex;flex-direction:column;gap:12px;width:260px;flex:none"><div style="display:flex;flex-direction:column;align-items:center;gap:6px"><button onClick="{{ u }}" aria-label="Up" style="width:64px;height:56px;background:#26262e;display:flex;align-items:center;justify-content:center"><span style="display:flex;transform:rotate(-90deg)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><div style="display:flex;gap:6px"><button onClick="{{ l }}" aria-label="Left" style="width:64px;height:56px;background:#26262e;display:flex;align-items:center;justify-content:center"><span style="display:flex;transform:rotate(180deg)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button onClick="{{ d }}" aria-label="Down" style="width:64px;height:56px;background:#26262e;display:flex;align-items:center;justify-content:center"><span style="display:flex;transform:rotate(90deg)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button><button onClick="{{ r }}" aria-label="Right" style="width:64px;height:56px;background:#26262e;display:flex;align-items:center;justify-content:center"><span style="display:flex;transform:rotate(0deg)"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></span></button></div></div><button onClick="{{ reset }}" style="height:48px;flex:none;padding:0 20px;background:#c2430b;">New game</button><div style="font-size:14px;color:#c9c9d2;text-align:center">Swipe the board or use the arrows.</div></div></div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":800}}'>
+class Component extends DCLogic {
+constructor(p){super(p);this.state=this.fresh();}
+fresh(){const g=[0,0,0,0, 0,2,0,0, 0,0,4,0, 8,4,2,2];return {g:g,score:0};}
+spawn(g){const e=[];g.forEach((v,i)=>{if(!v)e.push(i)});if(e.length)g[e[Math.floor(Math.random()*e.length)]]=Math.random()<0.9?2:4;}
+line(k,dir){const out=[];for(let j=0;j<4;j++){out.push(dir==='l'?k*4+j:dir==='r'?k*4+3-j:dir==='u'?j*4+k:(3-j)*4+k);}return out;}
+move(dir){const g=this.state.g.slice();let score=this.state.score,moved=false;
+for(let k=0;k<4;k++){const ix=this.line(k,dir),v=ix.map(i=>g[i]).filter(x=>x),o=[];
+for(let j=0;j<v.length;j++){if(v[j]===v[j+1]){o.push(v[j]*2);score+=v[j]*2;j++;}else o.push(v[j]);}
+ix.forEach((i,j)=>{const n=o[j]||0;if(g[i]!==n)moved=true;g[i]=n;});}
+if(moved){this.spawn(g);this.setState({g:g,score:score});}}
+over(g){return g.every((v,i)=>v&&(i%4===3||v!==g[i+1])&&(i>11||v!==g[i+4]));}
+renderVals(){const s=this.state,col={2:'#44477a',4:'#1257c4',8:'#00706c',16:'#2c7a0c',32:'#8a5a00',64:'#c2430b',128:'#ad1d1d',256:'#a8135f',512:'#5b2db3'};
+return {status:this.over(s.g)?'No moves left. Score '+s.score:'Score '+s.score,
+u:()=>this.move('u'),d:()=>this.move('d'),l:()=>this.move('l'),r:()=>this.move('r'),reset:()=>this.setState(this.fresh()),
+down:(e)=>{this.p=[e.clientX,e.clientY];},
+up:(e)=>{if(!this.p)return;const x=e.clientX-this.p[0],y=e.clientY-this.p[1];this.p=null;if(Math.max(Math.abs(x),Math.abs(y))<24)return;this.move(Math.abs(x)>Math.abs(y)?(x>0?'r':'l'):(y>0?'d':'u'));},
+cells:s.g.map(v=>({v:v||'',st:'display:flex;align-items:center;justify-content:center;user-select:none;font-weight:300;font-size:'+(v>999?44:56)+'px;background:'+(v?(col[v]||'#7a0f8a'):'#22222a')}))};}
+}
+</script>
+</body>
+</html>

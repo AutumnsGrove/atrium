@@ -1,0 +1,333 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-28T00:30:00Z"
+ },
+ "title": "desktop mockups",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "metro-start.dc.html": {
+   "x": 0,
+   "y": 3060,
+   "w": 1280,
+   "h": 800,
+   "title": "D. Start screen"
+  },
+  "metro-split.dc.html": {
+   "x": 1360,
+   "y": 3060,
+   "w": 1280,
+   "h": 800,
+   "title": "D. Apps side by side"
+  },
+  "metro-phone.dc.html": {
+   "x": 2720,
+   "y": 3060,
+   "w": 390,
+   "h": 844,
+   "title": "D. Phone start"
+  },
+  "metro-phone-app.dc.html": {
+   "x": 3190,
+   "y": 3060,
+   "w": 390,
+   "h": 844,
+   "title": "D. Phone app open"
+  },
+  "metro-phone-recents.dc.html": {
+   "x": 3660,
+   "y": 3060,
+   "w": 390,
+   "h": 844,
+   "title": "D. Phone recent apps"
+  },
+  "metro-browser.dc.html": {
+   "x": 0,
+   "y": 4240,
+   "w": 1280,
+   "h": 800,
+   "title": "D. Browser with tabs"
+  },
+  "metro-blocked.dc.html": {
+   "x": 1360,
+   "y": 4240,
+   "w": 1280,
+   "h": 800,
+   "title": "D. Site that will not load"
+  },
+  "metro-work.dc.html": {
+   "x": 2720,
+   "y": 4240,
+   "w": 1280,
+   "h": 800,
+   "title": "D. Editor and terminal"
+  },
+  "metro-paint.dc.html": {
+   "x": 4080,
+   "y": 4240,
+   "w": 1280,
+   "h": 800,
+   "title": "D. Paint"
+  },
+  "metro-settings.dc.html": {
+   "x": 0,
+   "y": 5160,
+   "w": 1280,
+   "h": 800,
+   "title": "D. Settings"
+  },
+  "metro-search.dc.html": {
+   "x": 1360,
+   "y": 5160,
+   "w": 1280,
+   "h": 800,
+   "title": "D. Search"
+  },
+  "metro-lock.dc.html": {
+   "x": 2720,
+   "y": 5160,
+   "w": 1280,
+   "h": 800,
+   "title": "D. Lock screen"
+  },
+  "metro-phone-tabs.dc.html": {
+   "x": 0,
+   "y": 6080,
+   "w": 390,
+   "h": 844,
+   "title": "D. Phone tabs"
+  },
+  "metro-phone-blocked.dc.html": {
+   "x": 470,
+   "y": 6080,
+   "w": 390,
+   "h": 844,
+   "title": "D. Phone, site will not load"
+  },
+  "metro-phone-files.dc.html": {
+   "x": 940,
+   "y": 6080,
+   "w": 390,
+   "h": 844,
+   "title": "D. Phone files"
+  },
+  "metro-phone-editor.dc.html": {
+   "x": 1410,
+   "y": 6080,
+   "w": 390,
+   "h": 844,
+   "title": "D. Phone editor"
+  },
+  "metro-phone-lock.dc.html": {
+   "x": 1880,
+   "y": 6080,
+   "w": 390,
+   "h": 844,
+   "title": "D. Phone lock screen"
+  },
+  "imagine-play.dc.html": {
+   "x": 0,
+   "y": 7150,
+   "w": 1280,
+   "h": 800,
+   "title": "Imagine, click through it",
+   "is_interactive": true
+  },
+  "imagine-building.dc.html": {
+   "x": 1360,
+   "y": 7150,
+   "w": 1280,
+   "h": 800,
+   "title": "Imagine, a screen being built"
+  },
+  "imagine-grown.dc.html": {
+   "x": 2720,
+   "y": 7150,
+   "w": 1280,
+   "h": 800,
+   "title": "Imagine, grown by clicking"
+  },
+  "imagine-phone.dc.html": {
+   "x": 4080,
+   "y": 7150,
+   "w": 390,
+   "h": 844,
+   "title": "Imagine on phone, click it",
+   "is_interactive": true
+  },
+  "metro-ink.dc.html": {
+   "x": 4080,
+   "y": 5160,
+   "w": 1280,
+   "h": 800,
+   "title": "D. Inky Letters, the whole app"
+  },
+  "games-hub.dc.html": {
+   "x": 0,
+   "y": 8540,
+   "w": 1280,
+   "h": 800,
+   "title": "Games",
+   "is_interactive": true
+  },
+  "game-sudoku.dc.html": {
+   "x": 1360,
+   "y": 8540,
+   "w": 1280,
+   "h": 800,
+   "title": "Sudoku",
+   "is_interactive": true
+  },
+  "game-solitaire.dc.html": {
+   "x": 2720,
+   "y": 8540,
+   "w": 1280,
+   "h": 800,
+   "title": "Solitaire",
+   "is_interactive": true
+  },
+  "game-slide.dc.html": {
+   "x": 4080,
+   "y": 8540,
+   "w": 1280,
+   "h": 800,
+   "title": "Slide",
+   "is_interactive": true
+  },
+  "game-word.dc.html": {
+   "x": 5440,
+   "y": 8540,
+   "w": 1280,
+   "h": 800,
+   "title": "Word guess",
+   "is_interactive": true
+  },
+  "game-nono.dc.html": {
+   "x": 6800,
+   "y": 8540,
+   "w": 1280,
+   "h": 800,
+   "title": "Nonogram",
+   "is_interactive": true
+  },
+  "games-hub-phone.dc.html": {
+   "x": 0,
+   "y": 9460,
+   "w": 390,
+   "h": 844,
+   "title": "Games on phone",
+   "is_interactive": true
+  },
+  "game-sudoku-phone.dc.html": {
+   "x": 470,
+   "y": 9460,
+   "w": 390,
+   "h": 844,
+   "title": "Sudoku on phone",
+   "is_interactive": true
+  },
+  "game-solitaire-phone.dc.html": {
+   "x": 940,
+   "y": 9460,
+   "w": 390,
+   "h": 844,
+   "title": "Solitaire on phone",
+   "is_interactive": true
+  },
+  "game-slide-phone.dc.html": {
+   "x": 1410,
+   "y": 9460,
+   "w": 390,
+   "h": 844,
+   "title": "Slide on phone",
+   "is_interactive": true
+  },
+  "game-word-phone.dc.html": {
+   "x": 1880,
+   "y": 9460,
+   "w": 390,
+   "h": 844,
+   "title": "Word guess on phone",
+   "is_interactive": true
+  },
+  "game-nono-phone.dc.html": {
+   "x": 2350,
+   "y": 9460,
+   "w": 390,
+   "h": 844,
+   "title": "Nonogram on phone",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "imagine-play.dc.html",
+  "imagine-building.dc.html",
+  "imagine-grown.dc.html",
+  "imagine-phone.dc.html",
+  "metro-browser.dc.html",
+  "metro-blocked.dc.html",
+  "metro-work.dc.html",
+  "metro-paint.dc.html",
+  "metro-settings.dc.html",
+  "metro-search.dc.html",
+  "metro-lock.dc.html",
+  "metro-phone-tabs.dc.html",
+  "metro-phone-blocked.dc.html",
+  "metro-phone-files.dc.html",
+  "metro-phone-editor.dc.html",
+  "metro-phone-lock.dc.html",
+  "metro-ink.dc.html",
+  "games-hub.dc.html",
+  "game-sudoku.dc.html",
+  "game-solitaire.dc.html",
+  "game-slide.dc.html",
+  "game-word.dc.html",
+  "game-nono.dc.html",
+  "games-hub-phone.dc.html",
+  "game-sudoku-phone.dc.html",
+  "game-solitaire-phone.dc.html",
+  "game-slide-phone.dc.html",
+  "game-word-phone.dc.html",
+  "game-nono-phone.dc.html",
+  "metro-start.dc.html",
+  "metro-split.dc.html",
+  "metro-phone.dc.html",
+  "metro-phone-app.dc.html",
+  "metro-phone-recents.dc.html"
+ ],
+ "notes": {
+  "metro": {
+   "x": 0,
+   "y": 2830,
+   "text": "D. Tiles: dark, the Windows 8 feel",
+   "kind": "title1",
+   "maxW": 4050
+  },
+  "more": {
+   "x": 0,
+   "y": 4010,
+   "text": "D. More screens",
+   "kind": "title1",
+   "maxW": 4050
+  },
+  "imagine": {
+   "x": 0,
+   "y": 6920,
+   "text": "D. Imagine: apps that grow as you click",
+   "kind": "title1",
+   "maxW": 4470
+  },
+  "games": {
+   "x": 0,
+   "y": 8310,
+   "text": "D. Games: all playable",
+   "kind": "title1",
+   "maxW": 8080
+  }
+ },
+ "designSystems": []
+}
