@@ -13,13 +13,13 @@ Next step: Autumn draws a level some day. Then design our own version with origi
 
 ## Their own homelab apps (2026-12-28)
 Each gets its own repo and a Meridian tile, and opens in Atrium's browser. Atrium builds no special
-view for them. Repos made and set up on 2026-12-28 (`drop`, `whisk`, `tracker`, `garden`), no features yet.
+view for them. Repos made and set up on 2026-12-28 (`parcel`, `saffron`, `logbook`, `oasis`), no features yet.
 
-- **Drop:** upload a file, it stays on the server, it can expire after some days, and it can be shared
+- **Parcel:** upload a file, it stays on the server, it can expire after some days, and it can be shared
   by link through R2 (Pixelsort's share Worker is the pattern).
-- **Recipes** (working name "Whisk Reborn"): what Whisk did before it became Samsung Food, with a few
-  light extras.
-- **Tracker and to-do.**
+- **Saffron** (recipes, shopping list, meal plan): what the old Whisk app did before it became
+  Samsung Food, with a few light extras.
+- **Logbook and to-do.**
 
 Read later is already Harbor. Pixel art overlaps with Cinnabar.
 
