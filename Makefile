@@ -4,7 +4,7 @@ STATICCHECK := go run honnef.co/go/tools/cmd/staticcheck@v0.8.2
 GOVULNCHECK := go run golang.org/x/vuln/cmd/govulncheck@v1.9.0
 EMBED       := internal/webui/dist
 VERSION     ?= r$(shell git rev-list --count HEAD).$(shell git rev-parse --short HEAD)
-LDFLAGS     := -s -w -X github.com/AutumnsGrove/desktop/internal/version.Version=$(VERSION)
+LDFLAGS     := -s -w -X github.com/AutumnsGrove/atrium/internal/version.Version=$(VERSION)
 
 .PHONY: check check-fast fmt fmt-check vet lint test vuln web web-check guard build clean
 
@@ -50,7 +50,7 @@ guard:
 	bash scripts/guard.sh
 
 build: web
-	CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags "$(LDFLAGS)" -o bin/desktop ./cmd/desktop
+	CGO_ENABLED=0 go build -trimpath -buildvcs=false -ldflags "$(LDFLAGS)" -o bin/atrium ./cmd/atrium
 
 clean:
 	rm -rf bin web/build

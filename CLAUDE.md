@@ -1,6 +1,6 @@
 # Notes for agents
 
-`desktop` is a toy web "operating system": windows, a browser that runs homelab apps, and small
+`Atrium` is a toy web "operating system": windows, a browser that runs homelab apps, and small
 bespoke apps. The house standard is `homelab/docs/project-start.md`; this file adds what is specific
 here and wins over `AGENTS.md` if they disagree.
 
@@ -9,7 +9,7 @@ here and wins over `AGENTS.md` if they disagree.
 
 ## Hard constraints
 - No homelab-specific knowledge in code. App names, URLs and ports come from config.
-- Apps import `@desktop/sdk` and `@desktop/ui`, never the shell or the core. `@desktop/core` has no
+- Apps import `@atrium/sdk` and `@atrium/ui`, never the shell or the core. `@atrium/core` has no
   Svelte. `internal/invariants` enforces both.
 - A framed page is untrusted. A message from it is checked for its origin and may only use what that
   app's config grants.
