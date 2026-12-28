@@ -37,8 +37,11 @@ Games depend only on the shell and on saving, so they can move earlier if wanted
 ## Intake
 
 - Name: desktop (working name)
-- Homelab doc: `homelab/docs/desktop.md`, on the branch `docs/reserve-desktop-port`, not merged
-- Port: 8903 (reserved on that same branch)
+- One sentence: a toy desktop that runs in the browser: tiles, a browser that runs the homelab apps,
+  small apps made for it and games.
+- Homelab doc: `homelab/docs/desktop.md`
+- Port: 8903 (reserved 2026-12-28, verified free on the potato; Meridian
+  [#71](https://github.com/AutumnsGrove/Meridian/issues/71))
 - Backend: Go. Frontend: SvelteKit
 - Data: files, settings and game saves in `./data`. Database or not: decide with slice 6
 - Backup: open. Needed before real files live here (an R2 bucket of its own, sheet 8.5)
@@ -47,8 +50,11 @@ Games depend only on the shell and on saving, so they can move earlier if wanted
 - Outbound calls: the framing check (slice 3) and OpenRouter (slice 11). The framing check refuses
   private, loopback and tailnet addresses, including after redirects
 - Secrets: none until Imagine, then one OpenRouter key
+- Models/providers: none of its own; Imagine (slice 11) uses DeepSeek V4.1 Flash through OpenRouter.
+  The framing check (slice 3) is plain Go and calls no model
 - Irreversible actions in the UI: deleting or overwriting a file confirms first
 - Limits: request timeouts 30 s (set). File size, page size, `mem_limit`, spending caps: open
+- Mockups: `mockups/`, chosen 2026-12-28 (set D, Imagine and the games)
 - Meridian: everyday, build stamp, restart/stop/start/update
 - Installable app: yes. The worker is in; manifest and icons wait for the final name
 - Post-boot check: `check_docker_health` + `check_http http://localhost:8903/healthz`
@@ -65,5 +71,5 @@ Games depend only on the shell and on saving, so they can move earlier if wanted
 
 ## Waiting on Autumn
 
-- Add the `PI_REVIEW_API_KEY` repo secret, so the reviewer check can run.
-- Merge the homelab port reservation.
+- Add the pi-review repo secrets (`PI_REVIEW_API_KEY` and the app credentials), so the reviewer
+  check can run.
