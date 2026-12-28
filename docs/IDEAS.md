@@ -11,6 +11,28 @@ Remembered so far:
 
 Next step: Autumn draws a level some day. Then design our own version with original puzzles and art.
 
+## Their own homelab apps (2026-12-28)
+Each gets its own repo and a Meridian tile, and opens in desktop's browser. Desktop builds no special
+view for them. No repos made yet.
+
+- **Drop:** upload a file, it stays on the server, it can expire after some days, and it can be shared
+  by link through R2 (Pixelsort's share Worker is the pattern).
+- **Recipes** (working name "Whisk Reborn"): what Whisk did before it became Samsung Food, with a few
+  light extras.
+- **Tracker and to-do.**
+
+Read later is already Harbor. Pixel art overlaps with Cinnabar.
+
+## Inside the desktop (2026-12-28)
+- Whiteboard.
+- Paint, with an agent you can ask to draw.
+- Ambient sounds.
+- Activity monitor and command bar.
+- Paintings as desktop backgrounds.
+- A garden or a little pet in a terrarium that you look after. Long wanted. Game or own app: open.
+
+A time capsule would be an Inky Letters feature: a letter with a date on it.
+
 ## Other things the desktop could do
 - Calculator, timers, calendar, sticky notes, weather.
 - Photo viewer, music and video player for files in desktop's folder.
